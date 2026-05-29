@@ -1,0 +1,247 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0f;
+  --foreground: #e0e0e0;
+  --card: #12121a;
+  --muted: #1c1c2e;
+  --muted-foreground: #6b7280;
+  --accent: #00ff88;
+  --accent-secondary: #ff00ff;
+  --accent-tertiary: #00d4ff;
+  --border: #2a2a3a;
+  --input: #12121a;
+  --ring: #00ff88;
+  --destructive: #ff3366;
+
+  /* Component-level semantic tokens */
+  --font-heading: "Orbitron", "Share Tech Mono", monospace;
+  --font-body: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  --font-label: "Share Tech Mono", monospace;
+
+  --radius-chamfer-sm: 8px;
+  --radius-chamfer-md: 10px;
+
+  --fx-neon-accent: 0 0 5px #00ff88, 0 0 10px rgb(0 255 136 / 0.25);
+  --fx-neon-secondary: 0 0 5px #ff00ff, 0 0 10px rgb(255 0 255 / 0.25);
+  --fx-neon-tertiary: 0 0 5px #00d4ff, 0 0 10px rgb(0 212 255 / 0.25);
+
+  --btn-border-width: 2px;
+  --btn-pad-x: 1rem;
+  --btn-pad-y: 0.5rem;
+  --btn-tracking: 0.2em;
+
+  --card-pad: 1.25rem;
+  --card-border-width: 1px;
+
+  --input-pad-x: 0.75rem;
+  --input-pad-y: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-tertiary: var(--accent-tertiary);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--foreground);
+  background-color: var(--background);
+  font-family: var(--font-body);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgb(0 255 136 / 0.08), transparent 30%),
+    radial-gradient(circle at 80% 0%, rgb(255 0 255 / 0.08), transparent 30%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.04) 0px,
+    rgb(255 255 255 / 0.04) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  mix-blend-mode: soft-light;
+}
+
+@keyframes glitch {
+  0%,
+  100% {
+    transform: translate(0);
+  }
+  25% {
+    transform: translate(-1px, 1px);
+  }
+  50% {
+    transform: translate(1px, -1px);
+  }
+  75% {
+    transform: translate(-1px, 0);
+  }
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(0 255 136 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(0 255 136 / 0.08) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  .chamfer {
+    clip-path: polygon(
+      var(--radius-chamfer-md) 0,
+      calc(100% - var(--radius-chamfer-md)) 0,
+      100% var(--radius-chamfer-md),
+      100% calc(100% - var(--radius-chamfer-md)),
+      calc(100% - var(--radius-chamfer-md)) 100%,
+      var(--radius-chamfer-md) 100%,
+      0 calc(100% - var(--radius-chamfer-md)),
+      0 var(--radius-chamfer-md)
+    );
+  }
+
+  .neon-glow {
+    box-shadow: var(--fx-neon-accent);
+  }
+
+  .text-glitch {
+    text-shadow: 1px 0 #ff00ff, -1px 0 #00d4ff;
+    animation: glitch 1.4s infinite;
+  }
+
+  .terminal-cursor::after {
+    content: "_";
+    color: var(--accent);
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+  }
+}
+
+@layer components {
+  .ui-heading {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+
+  .ui-label {
+    font-family: var(--font-label);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+  }
+
+  .ui-surface {
+    background: var(--card);
+    border: var(--card-border-width) solid var(--border);
+    padding: var(--card-pad);
+  }
+
+  .ui-btn {
+    border-width: var(--btn-border-width);
+    padding: var(--btn-pad-y) var(--btn-pad-x);
+    font-family: var(--font-label);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: var(--btn-tracking);
+  }
+
+  .ui-btn-accent {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .ui-btn-accent:hover {
+    background: rgb(0 255 136 / 0.1);
+    box-shadow: var(--fx-neon-accent);
+  }
+
+  .ui-btn-secondary {
+    border-color: var(--accent-secondary);
+    color: var(--accent-secondary);
+  }
+
+  .ui-btn-secondary:hover {
+    background: rgb(255 0 255 / 0.1);
+    box-shadow: var(--fx-neon-secondary);
+  }
+
+  .ui-btn-ghost {
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  .ui-btn-ghost:hover {
+    border-color: var(--accent);
+  }
+
+  .ui-btn-danger {
+    border-color: var(--destructive);
+    color: var(--destructive);
+  }
+
+  .ui-btn-danger:hover {
+    background: rgb(255 51 102 / 0.1);
+  }
+
+  .ui-input {
+    border: 1px solid var(--border);
+    background: var(--input);
+    padding: var(--input-pad-y) var(--input-pad-x);
+    color: var(--foreground);
+    font-size: 0.875rem;
+  }
+
+  .ui-input::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  .ui-input:focus,
+  .ui-input-wrap:focus-within {
+    border-color: var(--accent);
+  }
+
+  .ui-input-wrap {
+    border: 1px solid var(--border);
+    background: var(--input);
+    padding: var(--input-pad-y) var(--input-pad-x);
+  }
+}
